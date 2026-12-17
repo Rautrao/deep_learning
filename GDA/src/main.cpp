@@ -33,7 +33,7 @@ auto backward = [](const Eigen::Tensor<float,3> &X, Eigen::Tensor<float,3> &T, E
 
     Eigen::array<Eigen::DenseIndex, 2> two_dims{{batch.dimension(1), batch.dimension(2)}};
     Eigen::Tensor<float,2> result = batch.reshape(two_dims);
-    result = result * result.constant(2.f / X.size());
+    result = result * result.constant(2.f / X.size()); 
 
     return result;
 };
@@ -102,7 +102,7 @@ int main(int argc, char**) {
     Eigen::Tensor<float,2> kernel(3, 3);
     kernel = kernel.random();
 
-    const int MAX_EPOCHS = 500;
+    const int MAX_EPOCHS = 1000;
     const double learning_rate = 0.1;
 
     int epoch = 0;
