@@ -21,9 +21,7 @@ auto convolution2D = [](const Eigen::Tensor<float, 2> &input, const Eigen::Tenso
         Eigen::array<int, 2> dims({0, 1});
         Eigen::Tensor<float, 2> result  = input.convolve(kernel, dims);
         return result;
-
     }
-
 };
 
 auto rotate180 = [](const Eigen::Tensor<float, 2> &tensor){

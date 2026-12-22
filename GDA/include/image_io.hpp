@@ -70,7 +70,7 @@ auto load_dataset(const std::string &data_folder, const Eigen::Tensor<float,2> &
         cv::Mat formatted_image = resize_image(image, image_size, image_size); // as discussed just above
         cv::Mat frame32f;
         formatted_image.convertTo(frame32f, CV_32F); // uchar [0,255] → float [0,255]
-        frame32f /= 255.f; // // float [0,255] → float [0.0, 1.0]
+        frame32f /= 255.f; // float [0,255] → float [0.0, 1.0]
         
         Eigen::Tensor<float,3> eigen_frame(image_size, image_size, 1);
         cv::cv2eigen(frame32f, eigen_frame);
