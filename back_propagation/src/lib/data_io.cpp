@@ -31,10 +31,10 @@ Eigen::Tensor<float, 2> load_images(const std::string &filepath, const std::vect
     if (indexes.size() != instances)
         throw std::invalid_argument("Amount of instances does not match.");
     
-        // number of images | rows per image | columns per image | pixel bytes... format for idx data file
-    const int rows = read_uint32(images_stream, 8);
+    // number of images | rows per image | columns per image | pixel bytes... format for idx data file
+    const int rows = read_uint32(images_stream, 8); //28
 
-    const int cols = read_uint32(images_stream, 12);
+    const int cols = read_uint32(images_stream, 12); //28 in this case
 
     const int size = rows * cols;
 

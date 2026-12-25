@@ -37,10 +37,10 @@ public:
 
     virtual TYPE evaluate(const Tensor_2D &TRUE, const Tensor_2D &PRED) const
     {
-        if (PRED.dimension(0) != TRUE.dimension(0) || PRED.dimension(0) != TRUE.dimension(0)) {
+        if (PRED.dimension(1) != TRUE.dimension(1) || PRED.dimension(0) != TRUE.dimension(0)) {
             throw std::invalid_argument("The operands dimensions do not match.");
         }
-        Tensor_2D temp = TRUE.binaryExpr(PRED, [this](const TYPE expected, const TYPE actual)
+        Tensor_2D temp = TRUE.binaryExpr(PRED, [this] (const TYPE expected, const TYPE actual)
                                                   { return this->loss(expected, actual); });
 
         const Tensor_0D red = temp.sum();
@@ -72,7 +72,7 @@ protected:
     virtual TYPE cwise_derivative(const TYPE expected, const TYPE actual) const
     {
         TYPE y_pred = book::utils::clip(actual);
-        TYPE result = 1. + -expected / (y_pred);
+        TYPE result = -expected / (y_pred);
 
         return result;
     }
